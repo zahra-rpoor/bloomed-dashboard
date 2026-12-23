@@ -130,8 +130,16 @@ card style
 }
 
 
-.post-container{
+.posts-container{
     margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+   
+
+}
+.post-card{
+     border: #77707e 1px solid;
 }
 
 .post-card h3{
@@ -175,13 +183,28 @@ card style
     filter: brightness(0.9);
 }
 
+/* comment section style */
 
+.hidden {
+    display: none;
+}
 
+.comment-card{
+    background-color: var(--white);
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 20px;
+    border: 1px solid #d77c9a;
+}
 
-
-
-
-
+.comment-card h4{
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+.comment-card p{
+    margin-top: 10px;
+    line-height: 1.6;
+}
 
 
 
