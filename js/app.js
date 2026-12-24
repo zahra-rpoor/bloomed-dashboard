@@ -4,7 +4,7 @@ const navLinks = document.querySelectorAll(".nav-link");
 
 const postsSection = document.querySelector("#content");
 const usersSection = document.querySelector("#users-section");
-
+const userProfileSection = document.querySelector("#user-profile")
 
 
 // side bar options
@@ -15,8 +15,9 @@ navLinks.forEach(function(link){
         const selectedSection = link.dataset.section;
       postsSection.classList.add("hidden")
       usersSection.classList.add("hidden")
+      userProfileSection.classList.add("hidden")
       
-      if (selectedSection === "post"){
+      if (selectedSection === "posts"){
         postsSection.classList.remove("hidden")
       }
 

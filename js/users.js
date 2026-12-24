@@ -1,6 +1,13 @@
-import { getUsers } from "./api.js"
+import { getUsers , getUserById, getPostsByUserId} from "./api.js"
 
 const userContainer = document.querySelector(".users-container")
+// adding HTML elements
+const usersSection = document.querySelector("#users-section")
+const userProfileSection = document.querySelector("#user-profile")
+const userProfileContent = document.querySelector("#user-profile-content")
+const userPostsContainer = document.querySelector("#user-posts-container")
+const backToUsersButton = document.querySelector("#back-to-users")
+
 
 async function loadUsers(){
     const users = await getUsers()
@@ -11,11 +18,63 @@ async function loadUsers(){
         <h3> ${user.name}</h3>
         <p> @${user.username}</p>
         <p> ${user.email}</p>
-        <button> View Profile </button>
+        <button class="view-profile-btn" data-id="${user.id}">
+    View Profile
+</button>
         </article> `
     })
     const userHTMLString = usersHTML.join("");
     userContainer.innerHTML = userHTMLString
+    const profileButtons = document.querySelectorAll(".view-profile-btn")
+    profileButtons.forEach(function(button){
+     button.addEventListener("click", async function(){
+      const userId = button.dataset.id;
+    
+    usersSection.classList.add("hidden")
+    userProfileSection.classList.remove("hidden")
+
+    const user = await getUserById(userId)
+    console.log(user)
+    console.log("selected user:", user)
+
+
+    userProfileContent.innerHTML = `
+    <h2>${user.name}</h2>
+    <p>Username: @${user.username}</p>
+    <p>Email: ${user.email}</p>
+    <p>City: ${user.address.city}</p>
+    <p>Company: ${user.company.name}</p>
+    <p>Website: ${user.website}</p>
+    `;
+
+    const userPosts = await getPostsByUserId(userId)
+    const postsHTML = userPosts.map(function(post){
+       return `
+       <article class="post-card">
+           <h3>${post.title}</h3>
+           <p>${post.body}</p>
+       </article>
+    `;
+    })
+    userPostsContainer.innerHTML = `
+    
+    <h3>Posts by ${user.name}</h3>
+    ${postsHTML.join("")}
+    `;
+    
+    })
+     })
+
+
+    //  back to user button
+backToUsersButton.addEventListener("click", function(){
+    userProfileSection.classList.add("hidden")
+    usersSection.classList.remove("hidden")
+
+    userProfileContent.innerHTML = ""
+    userPostsContainer.innerHTML = ""
+})
+
 }
 
 

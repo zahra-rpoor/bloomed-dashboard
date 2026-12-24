@@ -208,11 +208,91 @@ card style
 
 
 
+/* USer Container */
+
+.users-container {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+.user-card {
+    background-color: var(--white);
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid #f0e4eb;
+
+}
+
+.user-card h3{
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+.user-card p {
+    color: #a385c1;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.user-card button{
+    margin-top: 12px;
+    padding: 9px 16px;
+    border: none;
+    color: var(--white);
+    border-radius: 8px;
+    background-color: var(--primary-color);
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.4s;
+
+}
+.user-card button:hover{
+    filter: brightness(0.8);
+    scale: calc(1.1);
+}
 
 
 
+/* user profile */
+#user-profile {
+    margin-top: 35px;
 
+}
+#user-profile-content {
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+    border: 2px solid #f0e4eb;
+    margin-top: 20px;
+}
 
+/* user posts */
+
+#user-posts-container {
+    margin-top : 25px
+}
+
+#user-posts-container > h3{
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+/* back to user button */
+#back-to-users {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--primary-color);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#back-to-users:hover{
+    filter: brightness(0.9);
+    scale: calc(1.1);
+}
 
 
 
