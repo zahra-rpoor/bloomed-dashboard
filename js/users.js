@@ -7,9 +7,11 @@ const userProfileSection = document.querySelector("#user-profile")
 const userProfileContent = document.querySelector("#user-profile-content")
 const userPostsContainer = document.querySelector("#user-posts-container")
 const backToUsersButton = document.querySelector("#back-to-users")
-
+const usersStatus = document.querySelector("#users-status")
 
 async function loadUsers(){
+try{
+    usersStatus.textContent = "Loading users..."
     const users = await getUsers()
   
     const usersHTML = users.map(function(user){
@@ -24,7 +26,10 @@ async function loadUsers(){
         </article> `
     })
     const userHTMLString = usersHTML.join("");
+
+
     userContainer.innerHTML = userHTMLString
+    usersStatus.textContent = ""
     const profileButtons = document.querySelectorAll(".view-profile-btn")
     profileButtons.forEach(function(button){
      button.addEventListener("click", async function(){
@@ -74,6 +79,10 @@ backToUsersButton.addEventListener("click", function(){
     userProfileContent.innerHTML = ""
     userPostsContainer.innerHTML = ""
 })
+} catch (error) {
+    console.error("Couldn't load users:", error);
+    usersStatus.textContent = "Failed to load users. Please try again.";
+}
 
 }
 

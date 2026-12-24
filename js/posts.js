@@ -15,7 +15,7 @@ const searchInput = document.querySelector("#search-input")
 const authorFilter = document.querySelector("#author-filter")
 const resetFiltersButton = document.querySelector("#reset-filters")
 
-
+const postsStatus = document.querySelector("#posts-status")
 
 // display post function
 function displayPosts(postsToDisplay, users){
@@ -49,8 +49,10 @@ async function loadPosts(){
 
 
     try{
+        postsStatus.textContent = "Loading Posts..."
         const posts = await getPosts()
         const users = await getUsers()
+        authorFilter.innerHTML = '<option value="all">All Authors</option>';
         users.forEach(function(user){
             const option = document.createElement("option")
 
@@ -65,6 +67,9 @@ async function loadPosts(){
 
 
       displayPosts(posts, users)
+      postsStatus.textContent = ""
+
+
       
 // combining Author fiter and Search through applyFilter function
 function applyFilters(){
@@ -82,7 +87,12 @@ function applyFilters(){
     
     
     })
+    if (filteredPosts.length === 0) {
+    postContainer.innerHTML = "<p>No posts found.</p>";
+} else {
     displayPosts(filteredPosts, users);
+}
+    
 
 }
 
@@ -146,6 +156,7 @@ postContainer.addEventListener("click", async function(event) {
 
     } catch (error) {
         console.error("couldn't load posts", error);
+        postsStatus.textContent = "Failed to load posts. Please try again."
     }
 }
 

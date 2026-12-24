@@ -55,6 +55,10 @@
                  <div class="posts-filters">
 
                     <input type="text" id="search-input" placeholder="Search posts by title....">
+                    
+                    <p id="posts-status" class="status-message">
+                      Loading posts...
+                       </p>
 
                     <!-- suthor filter -->
                      <select name="" id="author-filter">
@@ -102,6 +106,9 @@
 
 <section id="users-section" class="hidden">
 <h2>Users Directory</h2>
+<p id="users-status" class="status-message">
+    Loading users...
+</p>
 <div class="users-container"></div>
 
 </section>
@@ -122,7 +129,10 @@
 <!-- Todos section  -->
  <section id="todos-section" class="hidden">
     <h2>Todos Dashboard</h2>
-    <div class="todos-container"></div>
+    <p id="todos-status" class="status-message">
+    Loading todos...
+</p>
+   
 
 
 <!--  TODO summary card -->
@@ -136,6 +146,12 @@
         <h3>Pending</h3>
         <p id="pending-count">0</p>
     </div>
+
+<div class="summary-card">
+    <h3>Total Tasks</h3>
+    <p id="total-count">0</p>
+</div>
+
 </div>
 
 <!-- filter buttons -->
@@ -145,8 +161,8 @@
   <button class="todo-filter" data-filter = "completed">Completed</button>
   <button class="todo-filter" data-filter = "pending">Pending</button>
 
-
 </div>
+<div class="todos-container"></div>
 
 
 

@@ -5,18 +5,26 @@ const todosContainer = document.querySelector(".todos-container")
 const completedCount = document.querySelector("#completed-count")
 const pendingCount = document.querySelector("#pending-count")
 const filterButtons = document.querySelectorAll(".todo-filter")
+const totalCount = document.querySelector("#total-count")
 
-
-
+const todosStatus = document.querySelector("#todos-status")
 
 
 // displaying todos
 function displayTodos(todosToDisplay) {
+    if (todosToDisplay.length === 0) {
+    todosContainer.innerHTML = "<p>No todos found.</p>";
+    return;
+}
+
     const todosHTML = todosToDisplay.map(function(todo) {
         return `
             <article class="todo-card">
                 <h3>${todo.title}</h3>
-                <p>Status: ${todo.completed ? "Completed" : "Pending"}</p>
+                <p class="${todo.completed ? "completed-status" : "pending-status"}">
+    Status: ${todo.completed ? "Completed" : "Pending"}
+</p>
+                
             </article>
         `;
     });
@@ -32,10 +40,14 @@ function displayTodos(todosToDisplay) {
 
 
 // main function
-async function LoadTodods(){
+async function LoadTodos(){
+    try {
+    todosStatus.textContent = "Loading todos..."
     const todos = await getTodos();
+    todosStatus.textContent = ""
     const completedTodos = todos.filter(todo => todo.completed)
     const pendingTodos = todos.filter(todo => !todo.completed)
+    totalCount.textContent = todos.length
 
 
     completedCount.textContent = completedTodos.length;
@@ -73,6 +85,10 @@ filterButtons.forEach(function(button){
         displayTodos(filteredTodos);
     })
 })
+} catch (error) {
+console.error("Couldn't load todos:", error);
+todosStatus.textContent = "Failed to load todos. Please try again.";
+}
 
 
 
@@ -89,4 +105,4 @@ filterButtons.forEach(function(button){
     
 }
 
-LoadTodods()
+LoadTodos()
