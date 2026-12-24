@@ -76,6 +76,7 @@ nav & logo */
 }
 .nav-link.active{
     background-color: var(--primary-color);
+    color: var(--white);
 }
 
 
@@ -494,4 +495,23 @@ responsitive design
     .todos-summary {
     grid-template-columns: 1fr;
 }
+}
+
+@media (max-width: 600px) {
+    .main-content{
+        padding: 14px;
+
+    }
+    .nav-link{
+        padding: 10px;
+        font-size: 13px;
+
+    }
+
+    .post-card, .user-card, .todo-card {
+        padding: 14px;
+    }
+    .posts-filters input, .posts-filters select {
+        width: 100%;
+    }
 }

@@ -38,9 +38,17 @@ try{
     usersSection.classList.add("hidden")
     userProfileSection.classList.remove("hidden")
 
+
+    userProfileContent.innerHTML = "<p>Loading profile...</p>";
+    userPostsContainer.innerHTML = "<p>Loading user posts...</p>";
+
+
+
+
+try {
+
     const user = await getUserById(userId)
-    console.log(user)
-    console.log("selected user:", user)
+    
 
 
     userProfileContent.innerHTML = `
@@ -52,39 +60,61 @@ try{
     <p>Website: ${user.website}</p>
     `;
 
-    const userPosts = await getPostsByUserId(userId)
-    const postsHTML = userPosts.map(function(post){
-       return `
-       <article class="post-card">
-           <h3>${post.title}</h3>
-           <p>${post.body}</p>
-       </article>
-    `;
-    })
+
+    try {
+    const userPosts = await getPostsByUserId(userId);
+
+    const postsHTML = userPosts.map(function(post) {
+        return `
+            <article class="post-card">
+                <h3>${post.title}</h3>
+                <p>${post.body}</p>
+            </article>
+        `;
+    });
+
     userPostsContainer.innerHTML = `
-    
-    <h3>Posts by ${user.name}</h3>
-    ${postsHTML.join("")}
+        <h3>Posts by ${user.name}</h3>
+        ${postsHTML.join("")}
     `;
+
+} catch (error) {
+    console.error("Couldn't load user posts:", error);
+
+    userPostsContainer.innerHTML =
+        "<p>Failed to load user posts. Please try again.</p>";
+}
+
     
+    } catch (error) {
+    console.error("Couldn't load user profile:", error);
+
+    userProfileContent.innerHTML =
+        "<p>Failed to load user profile. Please try again.</p>";
+
+    userPostsContainer.innerHTML =
+        "<p>Failed to load user posts. Please try again.</p>";
+}
     })
      })
 
 
-    //  back to user button
-backToUsersButton.addEventListener("click", function(){
-    userProfileSection.classList.add("hidden")
-    usersSection.classList.remove("hidden")
 
-    userProfileContent.innerHTML = ""
-    userPostsContainer.innerHTML = ""
-})
 } catch (error) {
     console.error("Couldn't load users:", error);
     usersStatus.textContent = "Failed to load users. Please try again.";
 }
 
 }
+
+backToUsersButton.addEventListener("click", function() {
+    userProfileSection.classList.add("hidden");
+    usersSection.classList.remove("hidden");
+
+    userProfileContent.innerHTML = "";
+    userPostsContainer.innerHTML = "";
+});
+
 
 
 loadUsers()

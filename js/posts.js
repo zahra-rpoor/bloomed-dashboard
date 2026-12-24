@@ -122,16 +122,20 @@ postContainer.addEventListener("click", async function(event) {
         return user.id === selectedPost.userId;
     });
 
+postsSection.classList.add("hidden");
+postDetailsSection.classList.remove("hidden");
+
+postDetailsContent.innerHTML = `
+    <h2>${selectedPost.title}</h2>
+    <small>By ${postAuthor.name}</small>
+    <p>${selectedPost.body}</p>
+`;
+
+commentsContainer.innerHTML = "<p>Loading comments...</p>";
+
+try{
     const comments = await getComments(postId);
-
-    postsSection.classList.add("hidden");
-    postDetailsSection.classList.remove("hidden");
-
-    postDetailsContent.innerHTML = `
-        <h2>${selectedPost.title}</h2>
-        <small>By ${postAuthor.name}</small>
-        <p>${selectedPost.body}</p>
-    `;
+  
 
     const commentsHTML = comments.map(function(comment) {
         return `
@@ -144,9 +148,17 @@ postContainer.addEventListener("click", async function(event) {
     });
 
     commentsContainer.innerHTML = commentsHTML.join("");
-});
+
+} catch (error) {
+    console.error("Couldn't load comments:", error);
+
+    commentsContainer.innerHTML =
+        "<p>Failed to load comments. Please try again.</p>";
+}
 
 
+    }) 
+    
         backButton.addEventListener("click", function() {
             postDetailsSection.classList.add("hidden");
             postsSection.classList.remove("hidden");
@@ -154,7 +166,7 @@ postContainer.addEventListener("click", async function(event) {
             commentsContainer.innerHTML = "";
         });
 
-    } catch (error) {
+}catch (error) {
         console.error("couldn't load posts", error);
         postsStatus.textContent = "Failed to load posts. Please try again."
     }

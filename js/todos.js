@@ -40,7 +40,7 @@ function displayTodos(todosToDisplay) {
 
 
 // main function
-async function LoadTodos(){
+async function loadTodos(){
     try {
     todosStatus.textContent = "Loading todos..."
     const todos = await getTodos();
@@ -105,4 +105,4 @@ todosStatus.textContent = "Failed to load todos. Please try again.";
     
 }
 
-LoadTodos()
+loadTodos()
