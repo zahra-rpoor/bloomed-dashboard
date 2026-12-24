@@ -85,7 +85,7 @@ filterButtons.forEach(function(button){
 
 
 
-displayTodos(todos)
+
     
 }
 
