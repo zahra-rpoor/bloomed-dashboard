@@ -59,3 +59,11 @@ return posts
 
 }
 
+
+// Get all todos
+export async function getTodos() {
+    const response = await fetch(`${BASE_URL}/todos`)
+    const todos = await response.json()
+    return todos
+    
+}

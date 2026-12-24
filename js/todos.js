@@ -1,0 +1,92 @@
+import { getTodos } from "./api.js";
+
+const todosSection = document.querySelector("#todos-section")
+const todosContainer = document.querySelector(".todos-container")
+const completedCount = document.querySelector("#completed-count")
+const pendingCount = document.querySelector("#pending-count")
+const filterButtons = document.querySelectorAll(".todo-filter")
+
+
+
+
+
+// displaying todos
+function displayTodos(todosToDisplay) {
+    const todosHTML = todosToDisplay.map(function(todo) {
+        return `
+            <article class="todo-card">
+                <h3>${todo.title}</h3>
+                <p>Status: ${todo.completed ? "Completed" : "Pending"}</p>
+            </article>
+        `;
+    });
+
+    todosContainer.innerHTML = todosHTML.join("");
+}
+
+
+
+
+
+
+
+
+// main function
+async function LoadTodods(){
+    const todos = await getTodos();
+    const completedTodos = todos.filter(todo => todo.completed)
+    const pendingTodos = todos.filter(todo => !todo.completed)
+
+
+    completedCount.textContent = completedTodos.length;
+    pendingCount.textContent = pendingTodos.length
+   
+//    using let for filters becuase it's going to change with each tie clicking
+let filteredTodos = todos
+displayTodos(filteredTodos)
+// filtering todos
+filterButtons.forEach(function(button){
+    button.addEventListener("click", function(){
+        const selectedFilter = button.dataset.filter
+
+        // removing active from all buttons 
+          filterButtons.forEach(function(btn) {
+            btn.classList.remove("active");
+        });
+
+
+        // adding active to the clicked button
+        button.classList.add("active")
+
+
+        if(selectedFilter === "completed"){
+            filteredTodos = todos.filter(todo => todo.completed)
+
+        }
+        else if(selectedFilter === "pending"){
+            filteredTodos = todos.filter(todo => !todo.completed)
+        }
+        else {
+            filteredTodos = todos
+        }
+
+        displayTodos(filteredTodos);
+    })
+})
+
+
+
+
+
+
+
+
+
+
+
+
+displayTodos(todos)
+    
+}
+
+LoadTodods()
